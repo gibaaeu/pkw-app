@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>PKW</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>PKW</h1>
+  <p>Baixar e Editar Vídeos</p>
+
+  <button onclick="baixarPorLink()">1. BAIXAR POR LINK</button>
+  <input id="linkVideo" placeholder="Cole o link aqui">
+
+  <button onclick="baixarPorTema()">2. BAIXAR POR TEMA</button>
+  <input id="temaVideo" placeholder="Digite o tema">
+  <input id="quantidadeVideo" placeholder="Quantos? 1 a 10">
+  
+  <select id="tipoVideo">
+    <option>Virais</option>
+    <option>Mais curtidos</option>
+    <option>Mais visualizados</option>
+  </select>
+
+  <select id="redeVideo">
+    <option>YouTube</option>
+    <option>TikTok</option>
+    <option>Instagram</option>
+    <option>Facebook</option>
+  </select>
+
+  <button onclick="abrirBiblioteca()">3. BIBLIOTECA DO CELULAR</button>
+  <input type="file" id="arquivoCelular" accept="video/*">
+
+  <h2>Edição</h2>
+  <button onclick="dividirVideo()">Dividir Vídeo</button>
+  <button onclick="converter916()">Converter para 9:16</button>
+  <button onclick="colocarLegenda()">Legenda Automática</button>
+
+  <p id="mensagem">Pronto para usar</p>
+
+  <script src="app.js"></script>
+</body>
+</html>
