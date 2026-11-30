@@ -2,47 +2,89 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>PKW</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    input, select { font-size: 16px !important; }
+    .tela-branca { display: none; background: white; color: black; padding: 20px; border-radius: 15px; margin: 10px; }
+    .tela-branca input, .tela-branca select { color: black; border: 1px solid #ccc; }
+    .tela-branca button { background: #FFD700; }
+  </style>
 </head>
 <body>
   <h1>PKW</h1>
   <p>Baixar e Editar Vídeos</p>
 
-  <button onclick="baixarPorLink()">1. BAIXAR POR LINK</button>
-  <input id="linkVideo" placeholder="Cole o link aqui">
-
-  <button onclick="baixarPorTema()">2. BAIXAR POR TEMA</button>
-  <input id="temaVideo" placeholder="Digite o tema">
-  <input id="quantidadeVideo" placeholder="Quantos? 1 a 10">
-  
-  <select id="tipoVideo">
-    <option>Virais</option>
-    <option>Mais curtidos</option>
-    <option>Mais visualizados</option>
-  </select>
-
-  <select id="redeVideo">
-    <option>YouTube</option>
-    <option>TikTok</option>
-    <option>Instagram</option>
-    <option>Facebook</option>
-  </select>
-
+  <!-- TELA AMARELA PRINCIPAL -->
+  <button onclick="mostrarLink()">1. BAIXAR POR LINK</button>
+  <button onclick="mostrarTemaPasso1()">2. BAIXAR POR TEMA</button>
   <button onclick="abrirBiblioteca()">3. BIBLIOTECA DO CELULAR</button>
-  <input type="file" id="arquivoCelular" accept="video/*">
+  <input type="file" id="arquivoCelular" accept="video/*" style="display:none;">
+
+  <!-- BOTÃO INICIAR - SÓ APARECE DEPOIS QUE PREENCHER -->
+  <div id="areaIniciarLink" style="display:none;">
+    <button onclick="baixarPorLink()" style="background:#00FF00; color:black;">▶ INICIAR DOWNLOAD POR LINK</button>
+  </div>
+  <div id="areaIniciarTema" style="display:none;">
+    <p id="resumoTema" style="color:white;"></p>
+    <button onclick="baixarPorTemaFinal()" style="background:#00FF00; color:black;">▶ INICIAR DOWNLOAD POR TEMA</button>
+  </div>
+
+  <!-- TELA BRANCA - LINK -->
+  <div id="telaLink" class="tela-branca">
+    <h2>Cole o link</h2>
+    <input id="linkVideo" placeholder="Cole o link aqui">
+    <button onclick="confirmarLink()">✔ CONFIRMAR E VOLTAR</button>
+  </div>
+
+  <!-- TELA BRANCA 1 - TEMA -->
+  <div id="telaTema1" class="tela-branca">
+    <h2>Qual o tema?</h2>
+    <input id="temaVideo" placeholder="Digite o tema">
+    <button onclick="irParaPasso2()">PRÓXIMO ➜</button>
+  </div>
+
+  <!-- TELA BRANCA 2 - QUANTIDADE -->
+  <div id="telaTema2" class="tela-branca">
+    <h2>Quantos vídeos?</h2>
+    <input id="quantidadeVideo" placeholder="Digite 1 a 10">
+    <button onclick="irParaPasso3()">PRÓXIMO ➜</button>
+  </div>
+
+  <!-- TELA BRANCA 3 - TIPO -->
+  <div id="telaTema3" class="tela-branca">
+    <h2>Qual tipo?</h2>
+    <select id="tipoVideo">
+      <option>Virais</option>
+      <option>Mais curtidos</option>
+      <option>Mais visualizados</option>
+    </select>
+    <button onclick="irParaPasso4()">PRÓXIMO ➜</button>
+  </div>
+
+  <!-- TELA BRANCA 4 - REDE -->
+  <div id="telaTema4" class="tela-branca">
+    <h2>Qual rede social?</h2>
+    <select id="redeVideo">
+      <option>YouTube</option>
+      <option>TikTok</option>
+      <option>Instagram</option>
+      <option>Facebook</option>
+    </select>
+    <button onclick="finalizarTema()">✔ FINALIZAR E VOLTAR</button>
+  </div>
 
   <h2>Edição</h2>
   <button onclick="dividirVideo()">Dividir Vídeo</button>
   <button onclick="converter916()">Converter para 9:16</button>
   <button onclick="colocarLegenda()">Legenda Automática</button>
 
-  <p id="mensagem">Pronto para usar</p> 
-  
-<div style="width:90%; background:#333; margin:10px auto; border-radius:10px;">
-  <div id="barraProgresso" style="width:0%; background:#FFD700; color:black; padding:10px; border-radius:10px;">0%</div>
-</div>
-<p id="calculoDownload">Aguardando download...</p>
+  <p id="mensagem">Pronto para usar</p>
+  <div style="width:90%; background:#333; margin:10px auto; border-radius:10px;">
+    <div id="barraProgresso" style="width:0%; background:#FFD700; color:black; padding:10px; border-radius:10px;">0%</div>
+  </div>
+  <p id="calculoDownload">Aguardando download...</p>
 
   <script src="app.js"></script>
 </body>
