@@ -1,48 +1,70 @@
-// FUNÇÃO 1 - BAIXAR POR LINK - 1 vídeo só
-function baixarPorLink() {
-  let link = document.getElementById("linkVideo").value;
-  if(link == "") {
-    alert("Cole o link primeiro");
-    return;
-  }
-  document.getElementById("mensagem").innerText = "Baixando vídeo do link: " + link;
+function esconderTudo() {
+  document.getElementById("telaLink").style.display = "none";
+  document.getElementById("telaTema1").style.display = "none";
+  document.getElementById("telaTema2").style.display = "none";
+  document.getElementById("telaTema3").style.display = "none";
+  document.getElementById("telaTema4").style.display = "none";
 }
 
-// FUNÇÃO 2 - BAIXAR POR TEMA - 1 a 10 vídeos
-function baixarPorTema() {
+// LINK
+function mostrarLink() {
+  esconderTudo();
+  document.getElementById("telaLink").style.display = "block";
+}
+function confirmarLink() {
+  if(document.getElementById("linkVideo").value == "") { alert("Cole o link primeiro"); return; }
+  esconderTudo();
+  document.getElementById("areaIniciarLink").style.display = "block";
+  document.getElementById("mensagem").innerText = "Link pronto. Clique em INICIAR.";
+}
+
+// TEMA - PASSO A PASSO
+function mostrarTemaPasso1() {
+  esconderTudo();
+  document.getElementById("telaTema1").style.display = "block";
+}
+function irParaPasso2() {
+  if(document.getElementById("temaVideo").value == "") { alert("Digite o tema"); return; }
+  document.getElementById("telaTema1").style.display = "none";
+  document.getElementById("telaTema2").style.display = "block";
+}
+function irParaPasso3() {
+  if(document.getElementById("quantidadeVideo").value == "") { alert("Digite 1 a 10"); return; }
+  document.getElementById("telaTema2").style.display = "none";
+  document.getElementById("telaTema3").style.display = "block";
+}
+function irParaPasso4() {
+  document.getElementById("telaTema3").style.display = "none";
+  document.getElementById("telaTema4").style.display = "block";
+}
+function finalizarTema() {
+  esconderTudo();
   let tema = document.getElementById("temaVideo").value;
-  let quantidade = document.getElementById("quantidadeVideo").value;
+  let qtd = document.getElementById("quantidadeVideo").value;
   let tipo = document.getElementById("tipoVideo").value;
   let rede = document.getElementById("redeVideo").value;
-
-  if(tema == "" || quantidade == "") {
-    alert("Digite o tema e a quantidade de 1 a 10");
-    return;
-  }
-  document.getElementById("mensagem").innerText = 
-    "Buscando " + quantidade + " vídeos sobre " + tema + " - " + tipo + " - " + rede;
+  document.getElementById("resumoTema").innerText = tema + " - " + qtd + " vídeos - " + tipo + " - " + rede;
+  document.getElementById("areaIniciarTema").style.display = "block";
+  document.getElementById("mensagem").innerText = "Tema pronto. Clique em INICIAR.";
 }
 
-// FUNÇÃO 3 - BIBLIOTECA DO CELULAR
+function baixarPorLink() {
+  document.getElementById("mensagem").innerText = "Iniciando download do link...";
+}
+function baixarPorTemaFinal() {
+  document.getElementById("mensagem").innerText = "Iniciando download por tema...";
+}
 function abrirBiblioteca() {
   document.getElementById("arquivoCelular").click();
-  document.getElementById("mensagem").innerText = "Escolha um vídeo da sua biblioteca";
 }
-
-// FUNÇÃO 4 - DIVIDIR VÍDEO
 function dividirVideo() {
   let minutos = prompt("Vídeo de quantos minutos? Ex: 3");
   let partes = prompt("Dividir em quantas partes? Ex: 3");
-  document.getElementById("mensagem").innerText = 
-    "Dividindo vídeo de " + minutos + " minutos em " + partes + " partes";
+  document.getElementById("mensagem").innerText = "Dividindo " + minutos + " min em " + partes + " partes";
 }
-
-// FUNÇÃO 5 - CONVERTER PARA 9:16
 function converter916() {
-  document.getElementById("mensagem").innerText = "Convertendo para 9:16 vertical";
+  document.getElementById("mensagem").innerText = "Convertendo para 9:16";
 }
-
-// FUNÇÃO 6 - LEGENDA AUTOMÁTICA
 function colocarLegenda() {
-  document.getElementById("mensagem").innerText = "Colocando legenda branca com borda preta";
+  document.getElementById("mensagem").innerText = "Colocando legenda";
 }
