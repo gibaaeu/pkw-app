@@ -4,6 +4,24 @@ function esconderTudo() {
   document.getElementById("telaTema2").style.display = "none";
   document.getElementById("telaTema3").style.display = "none";
   document.getElementById("telaTema4").style.display = "none";
+  document.getElementById("telaDescobrir").style.display = "none";
+}
+
+function voltarPrincipal() {
+  esconderTudo();
+  document.getElementById("mensagem").innerText = "Pronto para usar";
+}
+
+function limparTudo() {
+  document.getElementById("linkVideo").value = "";
+  document.getElementById("temaVideo").value = "";
+  document.getElementById("quantidadeVideo").value = "";
+  document.getElementById("temaDescobrir").value = "";
+  document.getElementById("listaDescobrir").innerHTML = "";
+  document.getElementById("areaIniciarLink").style.display = "none";
+  document.getElementById("areaIniciarTema").style.display = "none";
+  esconderTudo();
+  document.getElementById("mensagem").innerText = "Limpou tudo. Pronto para usar";
 }
 
 // LINK
@@ -13,11 +31,13 @@ function mostrarLink() {
 }
 
 function confirmarLink() {
-  if(document.getElementById("linkVideo").value == "") {
+  let link = document.getElementById("linkVideo").value;
+  if(link == "") {
     alert("Cole o link primeiro");
     return;
   }
   esconderTudo();
+  document.getElementById("mostrarLinkColado").innerText = "Link: " + link;
   document.getElementById("areaIniciarLink").style.display = "block";
   document.getElementById("mensagem").innerText = "Link pronto. Clique em INICIAR.";
 }
@@ -62,7 +82,25 @@ function finalizarTema() {
   document.getElementById("mensagem").innerText = "Tema pronto. Clique em INICIAR.";
 }
 
-// ESSA É A SUA FUNÇÃO, QUE JÁ ESTAVA CERTA - DEIXEI ELA AQUI
+// DESCOBRIR - NOVO
+function mostrarDescobrir() {
+  esconderTudo();
+  document.getElementById("telaDescobrir").style.display = "block";
+}
+
+function descobrirVideos() {
+  let tema = document.getElementById("temaDescobrir").value;
+  let tipo = document.getElementById("tipoDescobrir").value;
+  if(tema == "") {
+    alert("Digite o tema para descobrir");
+    return;
+  }
+  document.getElementById("listaDescobrir").innerHTML =
+    "<div class='card-descobrir'><b>Descobrindo: " + tema + " - " + tipo + "</b><br>Exemplo 1: Vídeo viral sobre " + tema + "<br>Exemplo 2: Vídeo mais curtido sobre " + tema + "<br>Exemplo 3: Vídeo mais visualizado sobre " + tema + "</div>";
+  document.getElementById("mensagem").innerText = "Descoberta pronta para: " + tema;
+}
+
+// DOWNLOAD - SUA FUNÇÃO QUE JÁ ESTAVA CERTA
 function baixarPorLink() {
   let link = document.getElementById("linkVideo").value;
   if(link == "") {
